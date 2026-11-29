@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{cGather}{HTML}{EAF0F7}
+\definecolor{cAI}{HTML}{FDF3DC}
+\definecolor{cHuman}{HTML}{F9E3E3}
+\definecolor{cLedger}{HTML}{E3F2E3}
+\definecolor{cAns}{HTML}{DCE8F7}
+\definecolor{cSafe}{HTML}{F2F2F2}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={draw=navy!70,rounded corners=3pt,thick,minimum width=3.7cm,minimum height=2.3cm,align=center,text width=3.5cm},
+  user/.style={draw=navy!60,rounded corners=3pt,fill=white,minimum width=4.1cm,minimum height=0.95cm,align=center,text width=3.9cm},
+  arr/.style={-{Stealth[length=7pt]},thick,navy!80},
+  num/.style={circle,fill=navy,text=white,font=\footnotesize\bfseries,inner sep=1.6pt}
+]
+% ---- four stages ----
+\node[stage,fill=cGather] (s1) at (0,0) {\textbf{Gather}\\[2pt]\footnotesize Old registers, orders and maps (paper \& scans) plus today's digital record};
+\node[stage,fill=cAI] (s2) at (4.45,0) {\textbf{Read \& propose}\\[2pt]\footnotesize Software reads old pages and links old plot numbers to new ones};
+\node[stage,fill=cHuman] (s3) at (8.9,0) {\textbf{Officer confirms}\\[2pt]\footnotesize Lat Mandal or Kanungo accepts, corrects or rejects each change};
+\node[stage,fill=cLedger] (s4) at (13.35,0) {\textbf{History ledger}\\[2pt]\footnotesize Every change dated, with order no.\ and source; any tampering is detectable};
+\foreach \n/\k in {s1/1,s2/2,s3/3,s4/4} {\node[num] at (\n.north west) {\k};}
+\draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
+
+% ---- answer ----
+\node[draw=navy,very thick,rounded corners=4pt,fill=cAns,minimum width=9.4cm,minimum height=2.3cm,align=center,text width=9.1cm] (ans) at (9.55,-3.35)
+ {\textbf{Time Machine answer:} \emph{``How did plot X stand on date Y?''}\\[3pt]
+  \footnotesize Record and map as on that date \textperiodcentered\ full chain of changes to today\\[1pt]
+  \footnotesize {\color{green!45!black}\textbf{Green}} verified \textperiodcentered\ {\color{orange!85!black}\textbf{Amber}} confirmed from scans \textperiodcentered\ {\color{red!70!black}\textbf{Red}} gap shown openly\\[2pt]
+  \footnotesize\itshape Always marked ``Not a certified record''};
+\node[num] at (ans.north west) {5};
+\draw[arr] (s4.south) -- (s4.south |- ans.north);
+
+% ---- users ----
+\node[font=\footnotesize\bfseries,text=navy] at (1.9,-1.75) {Who can ask};
+\node[user] (u1) at (1.9,-2.35) {\textbf{Officers \& courts} \footnotesize(free)};
+\node[user] (u2) at (1.9,-3.35) {\textbf{Pattadar, own plot} \footnotesize(free)};
+\node[user] (u3) at (1.9,-4.35) {\textbf{Banks \& builders}\\[-1pt] \footnotesize owner's consent + fee};
+\foreach \u in {u1,u2,u3} {\draw[arr] (ans.west) -- (\u.east);}
+
+% ---- safeguards ----
+\node[draw=navy!50,fill=cSafe,rounded corners=3pt,minimum width=17.15cm,minimum height=0.85cm,align=center,text width=16.8cm] (safe) at (6.675,-5.55)
+ {\footnotesize\textbf{Safeguards (Track A rules):} owner's consent under DPDP Rules, 2025 \textperiodcentered\ every access logged and visible to the owner \textperiodcentered\ alert to Circle Officer on tribal belt/block plots \textperiodcentered\ no bulk copies};
+\end{tikzpicture}
+\end{document}

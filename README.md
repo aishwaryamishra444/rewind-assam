@@ -8,7 +8,15 @@ Proof-of-concept code for the **India Conference at Harvard 2027 Policy Hackatho
 
 Assam's digital land record shows the present well, but its past lives in paper and scanned registers, and resurveys renumber dags with no single old-to-new link. The Time Machine re-expresses each parcel's history as an **append-only, hash-chained chain of dated events** (settlement, mutation, partition, correction, resurvey). The record as it stood on any date is computed by **replaying events up to that date**.
 
-![Architecture](docs/architecture.png)
+### Policy view
+
+![Policy architecture](docs/architecture-policy.png)
+
+### Implementation architecture
+
+![Implementation architecture](docs/architecture-implementation.png)
+
+Amber = AI proposes, rose = a field officer decides, green = deterministic code and storage, blue = access and assurance. Diagram sources: `docs/arch_policy.tex`, `docs/arch_impl.tex` (TikZ).
 
 Design principles:
 
