@@ -1,6 +1,6 @@
 # Rewind Assam — Land Record Time Machine
 
-Prototype for the **India Conference at Harvard 2027 Policy Hackathon**, Problem Statement 2 (*Land Records as Public Rails*, Government of Assam), Track B with Track A access terms.
+Proof-of-concept code for the **India Conference at Harvard 2027 Policy Hackathon**, Problem Statement 2 (*Land Records as Public Rails*, Government of Assam), Track B with Track A access terms.
 
 > **Synthetic data only.** All names, dag numbers and order numbers in this repo are invented. No real land records or personal data are used.
 
@@ -18,7 +18,9 @@ Design principles:
 - **Reliability grades:** Green (digital, order-linked), Amber (extracted and staff-confirmed), Red (gap or contradiction). Every output is marked *Not a certified record*.
 - **Dag lineage:** a query on a new dag follows resurvey edges back to old dags.
 
-## Run the demo
+## Run the proof of concept
+
+This repo currently contains the core replay engine on synthetic data. Document AI, dag lineage matching, the confirmation UI and the consent-gated API are on the roadmap below and will be built end to end for the final brief.
 
 Python 3.9+, standard library only:
 
