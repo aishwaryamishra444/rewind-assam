@@ -1,85 +1,82 @@
-\documentclass[tikz,border=4pt]{standalone}
+\documentclass[tikz,border=6pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
-\usetikzlibrary{arrows.meta,calc,fit,backgrounds}
+\usetikzlibrary{arrows.meta,calc,positioning}
 \definecolor{navy}{HTML}{1F3864}
 \definecolor{cSrc}{HTML}{EAF0F7}
-\definecolor{cAI}{HTML}{FDF3DC}
-\definecolor{cDet}{HTML}{E3F2E3}
-\definecolor{cHuman}{HTML}{F9E3E3}
-\definecolor{cSvc}{HTML}{DCE8F7}
-\definecolor{band}{HTML}{F7F7F7}
+\definecolor{cSrcd}{HTML}{BCCDE3}
+\definecolor{cAI}{HTML}{F6D58E}
+\definecolor{cAIl}{HTML}{FDF5E2}
+\definecolor{cDet}{HTML}{A9D3A9}
+\definecolor{cDetl}{HTML}{EAF5EA}
+\definecolor{cHuman}{HTML}{E9A5A5}
+\definecolor{cHumanl}{HTML}{FBECEC}
+\definecolor{cSvc}{HTML}{A9C3E6}
+\definecolor{cSvcl}{HTML}{EAF1FA}
 \begin{document}
 \begin{tikzpicture}[
-  font=\footnotesize,
-  b/.style={draw=navy!70,rounded corners=2.5pt,thick,align=center,minimum height=1.25cm,text width=4.6cm,minimum width=4.9cm},
-  wide/.style={b,text width=15.2cm,minimum width=15.6cm,minimum height=0.9cm},
-  tech/.style={font=\scriptsize\itshape,text=black!65},
-  arr/.style={-{Stealth[length=6pt]},thick,navy!80},
-  lab/.style={font=\footnotesize\bfseries,text=navy,rotate=90,anchor=center},
+  font=\small,
+  arr/.style={-{Stealth[length=9pt,width=7pt]},line width=1.6pt,navy!75},
+  chip/.style={rounded corners=3pt,fill=white,draw=#1,line width=0.8pt,minimum width=2.9cm,minimum height=0.95cm,text width=2.7cm,align=center,font=\footnotesize},
 ]
-\def\xa{0} \def\xb{5.35} \def\xc{10.7}
-\def\xm{5.35}
-% y levels
-\def\ySrc{0} \def\yIng{-1.75} \def\yProp{-3.6} \def\yQ{-5.4} \def\yVal{-7.2} \def\yStore{-9.1} \def\ySvc{-11.0} \def\yCli{-12.85}
+\def\W{3.2}
+\def\G{0.6}
+\def\H{5.6}
+\newcommand{\col}[5]{%
+  \pgfmathsetmacro{\x}{#1*(\W+\G)}
+  \fill[#4,rounded corners=5pt] (\x,0) rectangle ++(\W,-\H);
+  \fill[#3,rounded corners=5pt] (\x,0) rectangle ++(\W,-0.85);
+  \fill[#3] (\x,-0.5) rectangle ++(\W,-0.35);
+  \node[font=\normalsize\bfseries,text=navy] at (\x+\W/2,-0.43) {#2};
+  \node[circle,fill=navy,text=white,font=\footnotesize\bfseries,inner sep=1.8pt] at (\x+0.05,0.02) {#5};
+}
+\col{0}{Data in}{cSrcd}{cSrc}{1}
+\col{1}{AI proposes}{cAI}{cAIl}{2}
+\col{2}{Check \& approve}{cHuman}{cHumanl}{3}
+\col{3}{Trusted ledger}{cDet}{cDetl}{4}
+\col{4}{Answer \& access}{cSvc}{cSvcl}{5}
 
-% ---- band backgrounds + labels ----
-\foreach \y/\t in {\ySrc/Sources,\yIng/Ingest,\yProp/Propose,\yQ/Queue,\yVal/Validate \& confirm,\yStore/Store,\ySvc/Serve,\yCli/Clients} {
-  \fill[band] ($(-3.25,\y)+(0,0.88)$) rectangle ($(13.4,\y)+(0,-0.88)$);
-  \node[lab,text width=1.5cm,align=center] at (-2.9,\y) {\t};
+\foreach \i in {0,1,2,3} {
+  \pgfmathsetmacro{\xs}{\i*(\W+\G)+\W+0.08}
+  \pgfmathsetmacro{\xe}{(\i+1)*(\W+\G)-0.08}
+  \draw[arr] (\xs,-2.9) -- (\xe,-2.9);
 }
 
-% ---- sources ----
-\node[b,fill=cSrc] (src1) at (\xa,\ySrc) {\textbf{Structured records}\\ Jamabandi, Chitha, mutation \& partition history, old/new dag nos.};
-\node[b,fill=cSrc] (src2) at (\xb,\ySrc) {\textbf{Map versions}\\ cadastral maps before/after resurvey, ULPIN geometry};
-\node[b,fill=cSrc] (src3) at (\xc,\ySrc) {\textbf{Scanned registers}\\ old Chitha/Jamabandi pages, orders (Assamese/Bengali)};
+\pgfmathsetmacro{\cA}{0*(\W+\G)+\W/2}
+\pgfmathsetmacro{\cB}{1*(\W+\G)+\W/2}
+\pgfmathsetmacro{\cC}{2*(\W+\G)+\W/2}
+\pgfmathsetmacro{\cD}{3*(\W+\G)+\W/2}
+\pgfmathsetmacro{\cE}{4*(\W+\G)+\W/2}
 
-% ---- ingest ----
-\node[wide,fill=white] (ing) at (\xm,\yIng) {\textbf{Ingestion:} raw files kept unchanged in object storage with checksums; every later record points back here \quad{\scriptsize\itshape(Python)}};
-\foreach \s in {src1,src2,src3} \draw[arr] (\s.south) -- (\s.south |- ing.north);
+\node[chip=cSrcd] at (\cA,-1.6) {\textbf{Digital records}\\ Jamabandi, Chitha, mutations};
+\node[chip=cSrcd] at (\cA,-2.85) {\textbf{Maps}\\ before \& after resurvey};
+\node[chip=cSrcd] at (\cA,-4.1) {\textbf{Scanned registers}\\ Assamese \& Bengali};
 
-% ---- propose lanes ----
-\node[b,fill=cDet] (p1) at (\xa,\yProp) {\textbf{Structured parser}\\ rows $\rightarrow$ dated events (mostly Green)\\ {\scriptsize\itshape pandas, rule mappings}};
-\node[b,fill=cAI] (p2) at (\xb,\yProp) {\textbf{Spatial lineage}\\ polygon overlap + area/name match $\rightarrow$ old$\rightarrow$new dag edges (a DAG)\\ {\scriptsize\itshape PostGIS, GeoPandas, networkx}};
-\node[b,fill=cAI] (p3) at (\xc,\yProp) {\textbf{Document AI agents}\\ layout $\rightarrow$ OCR $\rightarrow$ schema-bound extraction, with confidence + page box\\ {\scriptsize\itshape OCR engine, LLM/VLM, LangGraph}};
-\foreach \p in {p1,p2,p3} \draw[arr] (\p.north |- ing.south) -- (\p.north);
+\node[chip=cAI] at (\cB,-1.6) {\textbf{Record reader}\\ rows $\rightarrow$ dated events};
+\node[chip=cAI] at (\cB,-2.85) {\textbf{Plot matcher}\\ old $\rightarrow$ new dag numbers};
+\node[chip=cAI] at (\cB,-4.1) {\textbf{Document reader}\\ OCR + AI extraction};
 
-% ---- queue ----
-\node[wide,fill=cAI] (q) at (\xm,\yQ) {\textbf{Proposal queue:} candidate events and dag links, each with confidence score and link to its source. \textbf{Nothing here is a record yet.}};
-\foreach \p in {p1,p2,p3} \draw[arr] (\p.south) -- (\p.south |- q.north);
+\node[chip=cDet,minimum height=1.5cm] at (\cC,-1.9) {\textbf{Automatic checks}\\ areas add up? dates in order? chain unbroken?};
+\node[chip=cHuman,minimum height=1.5cm] at (\cC,-3.75) {\textbf{Officer approves}\\ Lat Mandal or \mbox{Kanungo}:\\ accept, edit or reject};
 
-% ---- validate & confirm ----
-\node[b,fill=cDet,text width=7.0cm,minimum width=7.3cm] (rules) at (1.2,\yVal) {\textbf{Rule engine (deterministic)}\\ area conserved \textperiodcentered\ dates ordered \textperiodcentered\ holder chain continuous \textperiodcentered\ no double sale \textperiodcentered\ graph acyclic $\rightarrow$ grade + flags};
-\node[b,fill=cHuman,text width=6.9cm,minimum width=7.3cm] (rev) at (9.5,\yVal) {\textbf{Human review UI}\\ scan crop beside proposed event; Lat Mandal / Kanungo \textbf{accept, edit or reject}; reviewer logged};
-\draw[arr] (q.south -| rules) -- (rules.north);
-\draw[arr] (rules.east) -- (rev.west);
+\node[chip=cDet,minimum height=3.35cm] at (\cD,-2.85) {\textbf{Every change, forever}\\[4pt] two dates per event\\[2pt] link to source scan\\[2pt] tamper-evident chain\\[2pt] grade: Green,\\ Amber or Red};
 
-% ---- store ----
-\node[b,fill=cDet,text width=6.0cm,minimum width=6.3cm] (led) at (0.7,\yStore) {\textbf{Event ledger}\\ append-only \textperiodcentered\ bitemporal (effective / recorded) \textperiodcentered\ hash-chained \textperiodcentered\ row $\rightarrow$ source\\ {\scriptsize\itshape PostgreSQL}};
-\node[b,fill=cDet,text width=3.4cm,minimum width=3.7cm] (gis) at (6.4,\yStore) {\textbf{Map store}\\ dated map versions\\ {\scriptsize\itshape PostGIS}};
-\node[b,fill=cDet,text width=3.4cm,minimum width=3.7cm] (docs) at (10.9,\yStore) {\textbf{Source archive}\\ original scans\\ {\scriptsize\itshape object storage}};
-\draw[arr] (rev.south) -- ++(0,-0.35) -| node[pos=0.25,above,font=\scriptsize\itshape]{confirmed only} (led.north);
+\node[chip=cDet,minimum height=1.5cm] at (\cE,-1.9) {\textbf{Time Machine}\\ plot X as on date Y, with full history};
+\node[chip=cSvc,minimum height=1.5cm] at (\cE,-3.75) {\textbf{Consent \& audit gate}\\ DPDP consent, logs, tribal-belt alert};
 
-% ---- serve ----
-\node[b,fill=cDet,text width=6.0cm,minimum width=6.3cm] (api) at (0.7,\ySvc) {\textbf{Replay \& query API (deterministic)}\\ \texttt{GET /parcels/\{dag\}/as-of/\{date\}}\\ legal or as-recorded view\\ {\scriptsize\itshape FastAPI}};
-\node[b,fill=cSvc,text width=4.0cm,minimum width=4.3cm] (cons) at (6.75,\ySvc) {\textbf{Consent \& audit}\\ DPDP consent artefacts, logs, rate limits, tribal-belt alert};
-\node[b,fill=cSvc,text width=3.4cm,minimum width=3.7cm] (eval) at (10.9,\ySvc) {\textbf{Evaluation}\\ 100 hand-verified cases, completeness, query time};
-\draw[arr] (led.south) -- (api.north);
-\draw[arr] (gis.south) -- ++(0,-0.3) -| ([xshift=1.2cm]api.north);
-\draw[arr,densely dashed] (api.east) -- (cons.west);
-\draw[arr,densely dashed] (eval.west) -- (cons.east);
+\foreach \c/\t in {\cA/{raw files kept unchanged},\cB/{Python \textperiodcentered\ PostGIS \textperiodcentered\ LangGraph},\cC/{rules engine \textperiodcentered\ review app},\cD/{PostgreSQL + PostGIS},\cE/{FastAPI}} {
+  \node[font=\scriptsize\itshape,text=black!60] at (\c,-5.25) {\t};
+}
 
-% ---- clients ----
-\node[b,fill=white] (c1) at (\xa,\yCli) {\textbf{Officer \& court view}\\ timeline + map slider};
-\node[b,fill=white] (c2) at (\xb,\yCli) {\textbf{Pattadar view}\\ own plot, Assamese/English};
-\node[b,fill=white] (c3) at (\xc,\yCli) {\textbf{Builder sandbox}\\ synthetic data first, then consented live access};
-\foreach \c in {c1,c2,c3} \draw[arr] (cons.south) -- (\c.north);
+\pgfmathsetmacro{\xR}{4*(\W+\G)+\W}
+\draw[arr] (\cE,-\H-0.05) -- (\cE,-\H-0.55);
+\node[rounded corners=4pt,draw=navy!60,fill=white,line width=0.8pt,minimum height=0.8cm,minimum width=\xR cm,anchor=north west,font=\footnotesize] at (0,-\H-0.6)
+ {\textbf{Used by:}\quad Officers \& courts (free) \quad\textperiodcentered\quad Pattadars, own plot (free) \quad\textperiodcentered\quad Banks \& builders (consent + fee)};
 
-% ---- legend ----
-\node[anchor=west,font=\scriptsize] at (-3.2,-14.05) {%
-\tikz\fill[cAI,draw=navy!70] (0,0) rectangle (0.35,0.22); AI proposes \quad
-\tikz\fill[cHuman,draw=navy!70] (0,0) rectangle (0.35,0.22); human decides \quad
-\tikz\fill[cDet,draw=navy!70] (0,0) rectangle (0.35,0.22); deterministic code / storage \quad
-\tikz\fill[cSvc,draw=navy!70] (0,0) rectangle (0.35,0.22); access \& assurance (Track A)};
+\node[anchor=north west,font=\scriptsize,text=black!75] at (0,-\H-1.55) {%
+\tikz\fill[cAI] (0,0) rectangle (0.32,0.2); AI only \emph{proposes}\qquad
+\tikz\fill[cHuman] (0,0) rectangle (0.32,0.2); a person \emph{decides}\qquad
+\tikz\fill[cDet] (0,0) rectangle (0.32,0.2); fixed rules: same input, same answer\qquad
+\tikz\fill[cSvc] (0,0) rectangle (0.32,0.2); who may see what (Track A)};
 \end{tikzpicture}
 \end{document}
